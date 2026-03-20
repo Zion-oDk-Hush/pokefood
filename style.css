@@ -1,95 +1,238 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    }
+body{
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f4f4f4;
+  }
+  
+  header {
+    background: linear-gradient(90deg,#ea1d2c,#ff4d4d);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+  }
+  
+  .top-bar {
+    padding: 10px;
+    background: white;
+  }
+  
+  .top-bar input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+  
+  .categorias {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .categorias button {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: none;
+    background: #eee;
+  }
+  
+  .container {
+    display: flex;
+  }
+  
+  .menu {
+    width: 70%;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 15px;
+  }
+  
+  .card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+  }
+  
+  .card-content {
+    padding: 10px;
+  }
+  
+  .price {
+    color: green;
+    font-weight: bold;
+  }
+  
+  button {
+    background: #ea1d2c;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .cart {
+    width: 30%;
+    background: white;
+    padding: 15px;
+  }
+  
+  .modal {
+    display: none;
+    position: fixed;
+    background: rgba(0,0,0,0.5);
+    top:0; left:0;
+    width:100%; height:100%;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+  }
+  
+  .modal input, .modal select {
+    width: 90%;
+    margin-bottom: 10px;
+    padding: 10px;
+  }
+  
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+  
+
+
+
+
+
+
+
+
+
     
-    body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#f5f5f5;
-    }
-    
-    .container{
-    width:350px;
-    }
-    
-    .logo{
-    text-align:center;
-    margin-bottom:20px;
-    }
-    
-    .logo h1{
-    color:#ea1d2c;
-    font-size:32px;
-    }
-    
-    .logo p{
-    color:#666;
-    font-size:14px;
-    }
-    
-    .login-box{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.1);
-    }
-    
-    .login-box h2{
-    margin-bottom:20px;
-    color:#333;
-    }
-    
-    form{
-    display:flex;
-    flex-direction:column;
-    }
-    
-    input{
-    padding:12px;
-    margin-bottom:12px;
-    border-radius:8px;
-    border:1px solid #ddd;
-    font-size:14px;
-    }
-    
-    input:focus{
-    outline:none;
-    border-color:#ea1d2c;
-    }
-    
-    button{
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#ea1d2c;
-    color:white;
-    font-weight:bold;
-    font-size:15px;
-    cursor:pointer;
-    transition:0.3s;
-    }
-    
-    button:hover{
-    background:#c4121f;
-    }
-    
-    .options{
-    display:flex;
-    justify-content:space-between;
-    margin-top:15px;
-    font-size:13px;
-    }
-    
-    .options a{
-    text-decoration:none;
-    color:#ea1d2c;
-    }
-    
-    .options a:hover{
-    text-decoration:underline;
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+/* LOGIN SCREEN INTEGRADO AO ESTILO POKEFOOD */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg,#ff4d4d,#ea1d2c);
+  }
+  
+  .login-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 350px;
+    max-width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .login-card h1 {
+    margin: 0;
+    color: #ea1d2c;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  .login-card p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+  }
+  
+  .login-card input {
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+  
+  .login-card input:focus {
+    border-color: #ea1d2c;
+    box-shadow: 0 0 5px rgba(234,29,44,0.4);
+  }
+  
+  .login-card button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #ea1d2c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .login-card button:hover {
+    background: #c41725;
+  }
+  
+  .login-card .forgot {
+    color: #ea1d2c;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 5px;
+  }
+  
+  .login-card .forgot:hover {
+    text-decoration: underline;
+  }
+  
+  /* Reaproveitando TOAST do site principal */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ea1d2c;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }

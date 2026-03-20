@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PokeFood - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <h1>PokeFood</h1>
+    <p>Faça login para continuar</p>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+
+    <a href="#" class="forgot">Esqueci minha senha</a>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function login(){
+  const usuario = document.getElementById("usuario").value;
+  const senha = document.getElementById("senha").value;
+
+  if(usuario && senha){
+    showToast("Login realizado com sucesso! 🚀");
+    // Redirecionar para o site principal:
+    // window.location.href = "index.html";
+  } else {
+    showToast("Preencha todos os campos!");
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.style.display = "block";
+  setTimeout(()=>t.style.display="none",2000);
+}
+</script>
+
+</body>
+</html>

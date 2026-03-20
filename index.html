@@ -1,39 +1,61 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>PokéFood - Login</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>PokeFood PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<header>🍔 PokeFood PRO</header>
+
+<div class="top-bar">
+  <input type="text" id="search" placeholder="Buscar Pokémon...">
+</div>
+
+<div class="categorias">
+  <button onclick="filtrar('todos')">Todos</button>
+  <button onclick="filtrar('fogo')">🔥</button>
+  <button onclick="filtrar('agua')">💧</button>
+  <button onclick="filtrar('planta')">🌱</button>
+  <button onclick="filtrar('eletrico')">⚡</button>
+</div>
+
 <div class="container">
 
-    <div class="logo">
-        <h1>🍔 PokéFood</h1>
-        <p>Seu cardápio Pokémon</p>
-    </div>
+  <div class="menu" id="menu"></div>
 
-    <div class="login-box">
-
-        <h2>Entrar</h2>
-
-        <form>
-            <input type="email" placeholder="Email" required>
-            <input type="password" placeholder="Senha" required>
-
-            <button type="submit">Entrar</button>
-        </form>
-
-        <div class="options">
-            <a href="#">Criar conta</a>
-            <a href="#">Esqueci minha senha</a>
-        </div>
-
-    </div>
+  <div class="cart">
+    <h2>🛒 Carrinho</h2>
+    <div id="cart-items"></div>
+    <div id="total"></div>
+    <button class="finalizar" onclick="abrirCheckout()">Finalizar Pedido</button>
+  </div>
 
 </div>
 
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>Finalizar Pedido</h2>
+
+    <input type="text" id="nome" placeholder="Seu nome">
+    <input type="text" id="endereco" placeholder="Endereço de entrega">
+
+    <select id="pagamento">
+      <option value="cartao">💳 Cartão</option>
+      <option value="dinheiro">💵 Dinheiro</option>
+    </select>
+
+    <button onclick="finalizarPedido()">Confirmar Pedido</button>
+    <button class="fechar" onclick="fecharModal()">Cancelar</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
 </body>
 </html>
